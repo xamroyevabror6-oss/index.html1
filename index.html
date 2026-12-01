@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Biz zo‘ravonlikka qarshimiz | Xamroyev Abror</title>
+  <style>
+    :root {
+      --bg-dark: #0b1120;
+      --bg-card: #1e293b;
+      --bg-soft: #273549;
+      --primary: #38bdf8;
+      --primary-glow: rgba(56, 189, 248, 0.25);
+      --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.14);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Tahoma, Geneva, Verdana, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.14), transparent 35%),
+        radial-gradient(circle at 88% 15%, rgba(34, 197, 94, 0.12), transparent 35%),
+        var(--bg-dark);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+
+    header {
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .brand-title span {
+      color: var(--primary);
+    }
+
+    .pill {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      min-height: 40px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: var(--bg-dark);
+      border-color: var(--primary);
+    }
+
+    main {
+      max-width: 1060px;
+      margin: 20px auto;
+      padding: 0 12px 64px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeSlide 0.3s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.94), rgba(17, 24, 39, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    @media (max-width: 780px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero h1 {
+      font-size: clamp(1.4rem, 4.5vw, 2.05rem);
+      line-height: 1.25;
+      margin-bottom: 10px;
+      color: #ffffff;
+      word-break: break-word;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 16px;
+    }
+
+    .hero-stats {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 8px;
+      font-size: 0.88rem;
+    }
+
+    .stat-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .stat-label {
+      color: var(--muted);
+    }
+
+    .stat-val {
+      font-weight: 700;
+      color: var(--accent);
+      text-align: right;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: var(--bg-dark);
+      border: none;
+      padding: 12px 18px;
+      border-radius: 11px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      min-height: 46px;
+      touch-action: manipulation;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px var(--primary-glow);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn-secondary {
+      background: var(--bg-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      box-shadow: none;
+      border-color: var(--primary);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 15px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .timer-badge {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--primary);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-badge.warning {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    .progress-track {
+      height: 10px;
+      background: var(--bg-dark);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.35s ease;
+    }
+
+    .q-category {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--primary);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .q-text {
+      font-size: clamp(1.04rem, 3.8vw, 1.24rem);
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: #ffffff;
+      word-break: break-word;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 14px 15px;
+      border-radius: 12px;
+      text-align: left;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      line-height: 1.5;
+      min-height: 50px;
+      touch-action: manipulation;
+    }
+
+    .option-card:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: rgba(56, 189, 248, 0.11);
+    }
+
+    .option-card.good {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .option-card.mid {
+      border-color: var(--warn);
+      background: var(--warn-soft);
+    }
+
+    .option-card.bad {
+      border-color: var(--danger);
+      background: rgba(239, 68, 68, 0.14);
+    }
+
+    .explain-box {
+      margin-top: 16px;
+      padding: 14px 15px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.78);
+      border-left: 4px solid var(--primary);
+      display: none;
+      font-size: 0.93rem;
+    }
+
+    .card-actions {
+      margin-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-step-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 560px) {
+      .card-actions,
+      .nav-step-group {
+        width: 100%;
+      }
+      .card-actions .btn,
+      .hero .btn {
+        width: 100%;
+      }
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 14px;
+    }
+
+    .box.top-blue { border-top: 4px solid var(--primary); }
+    .box.top-green { border-top: 4px solid var(--accent); }
+    .box.top-warn { border-top: 4px solid var(--warn); }
+
+    .box h3 {
+      font-size: 1.04rem;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .quote-box {
+      background: rgba(15, 23, 42, 0.72);
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin: 10px 0;
+      font-style: italic;
+      color: #e2e8f0;
+      font-size: 0.94rem;
+    }
+
+    .author-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    ul.styled-list {
+      padding-left: 18px;
+      color: #e2e8f0;
+      font-size: 0.94rem;
+    }
+
+    ul.styled-list li {
+      margin-bottom: 8px;
+    }
+
+    .alert-box {
+      background: var(--accent-soft);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 14px;
+      padding: 16px 14px;
+      margin-top: 16px;
+    }
+
+    .alert-box h3 {
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 40px;
+      padding: 16px 10px 0;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-title">🛡️ Biz <span>zo‘ravonlikka qarshimiz</span></div>
+        <span class="pill">Xamroyev Abror • Dasturchi loyihasi</span>
+      </div>
+      <nav>
+        <button class="nav-btn active" onclick="showPanel('panel-test', this)">Interaktiv test (30 savol)</button>
+        <button class="nav-btn" onclick="showPanel('panel-lit', this)">Adabiyot va ma’naviyat</button>
+        <button class="nav-btn" onclick="showPanel('panel-impact', this)">Bolalar va ustozlarga foydasi</button>
+        <button class="nav-btn" onclick="showPanel('panel-career', this)">Dasturchi kasbi</button>
+        <button class="nav-btn" onclick="showPanel('panel-help', this)">Yordam yo‘riqnomasi</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. INTERAKTIV TEST -->
+    <section id="panel-test" class="tab-panel active">
+      <div class="hero" id="test-intro">
+        <div class="hero-grid">
+          <div>
+            <h1>Biz zo‘ravonlikka qarshimiz!</h1>
+            <p>
+              Maktabning barcha o‘quvchilari uchun mo‘ljallangan interaktiv sinov platformasi.
+              Har bir foydalanuvchi kirganda 40 ta savollar bazasidan <strong>30 ta tasodifiy savol</strong> tanlanadi
+              va <strong>10:00 daqiqalik</strong> taymer bilan ishlanadi.
+            </p>
+            <button class="btn" onclick="startSession()">Testni boshlash (30 savol • 10 daqiqa)</button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-row">
+              <span class="stat-label">Umumiy savollar bazasi</span>
+              <span class="stat-val">40 ta savol</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Har bir foydalanuvchiga</span>
+              <span class="stat-val">30 ta tasodifiy savol</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Ajratilgan vaqt</span>
+              <span class="stat-val">10:00 daqiqa</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Muallif</span>
+              <span class="stat-val">Xamroyev Abror</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="quiz-box" style="display:none;">
+        <div class="progress-header">
+          <span id="q-counter">1 / 30-savol</span>
+          <span class="timer-badge" id="timer-display">⏱️ 10:00</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="q-progress"></div>
+        </div>
+        <div class="q-category" id="q-category">Yo‘nalish</div>
+        <div class="q-text" id="q-text"></div>
+        <div class="options-list" id="q-options"></div>
+        <div class="explain-box" id="q-explain"></div>
+        <div class="card-actions">
+          <div class="nav-step-group">
+            <button class="btn btn-secondary" id="back-step-btn" onclick="goBack()">← Ortga qaytish</button>
+            <button class="btn" id="next-step-btn" style="display:none;" onclick="goNext()">Keyingi savol →</button>
+          </div>
+          <div class="nav-step-group">
+            <button class="btn btn-secondary" onclick="showSummary(false)">Natijani ko‘rish</button>
+            <button class="btn btn-secondary" onclick="startSession()">Yangi savollar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="summary-box" style="display:none;">
+        <div class="q-category">Tahliliy natija</div>
+        <h2 id="summary-title" style="font-size:1.45rem; color:var(--accent); margin-bottom:8px;"></h2>
+        <p id="time-spent-note" style="color:var(--primary); font-weight:700; margin-bottom:10px;"></p>
+        <p id="summary-text" style="margin-bottom:16px;"></p>
+
+        <div class="grid-2">
+          <div class="box top-green">
+            <h3>Kuchli jihatlaringiz</h3>
+            <p id="strength-note"></p>
+          </div>
+          <div class="box top-warn">
+            <h3>Tavsiya etiladigan qadam</h3>
+            <p id="advice-note"></p>
+          </div>
+        </div>
+
+        <div class="alert-box">
+          <h3>🤝 Biz zo‘ravonlikka qarshimiz — yordam so‘rash to‘g‘ri!</h3>
+          <ul class="styled-list">
+            <li>Agar siz yoki sinfdoshingiz bosim, haqorat yoki zo‘ravonlikka uchrasa, muammoni ichda saqlamang.</li>
+            <li>Darhol <strong>ota-onangiz, sinf rahbaringiz, maktab psixologi</strong> yoki ishonchli kattalarga murojaat qiling.</li>
+            <li>Hurmat va o‘zaro yordam — sog‘lom va kuchli jamoa poydevoridir.</li>
+          </ul>
+        </div>
+
+        <div class="card-actions">
+          <button class="btn" onclick="startSession()">Yangi 30 ta savol bilan qayta ishlash</button>
+          <button class="btn btn-secondary" onclick="showPanel('panel-lit', document.querySelectorAll('.nav-btn')[1])">Adabiyot bo‘limini ko‘rish</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ADABIYOT VA MA'NAVIYAT -->
+    <section id="panel-lit" class="tab-panel">
+      <div class="hero">
+        <h1>O‘zbek adabiyotida insonparvarlik va zo‘ravonlikka qarshi g‘oyalar</h1>
+        <p>
+          Buyuk mutafakkir va adiblarimiz asrlar davomida inson qadrini ulug‘lash, mehr-oqibat, adolat va zulmga qarshi kurashishni eng oliy fazilat sifatida tarannum etganlar.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="box top-blue">
+          <div class="author-tag">Alisher Navoiy • “Hayrat ul-abror”</div>
+          <h3>Inson qadri va ozor bermaslik</h3>
+          <div class="quote-box">
+            “Kimki bir ko‘ngli buzuqning xotirin shod aylagay, Oncha borkim, Ka’ba vayron bo‘lsa obod aylagay.”
+          </div>
+          <p>
+            Hazrat Navoiy inson diliga ozor yetkazishni eng og‘ir gunoh, ko‘ngilni shod etish va mazlumga yordam berishni esa eng buyuk savob deb bilgan. Bu g‘oya ruhiy va jismoniy zo‘ravonlikka qarshi ma’naviy poydevordir.
+          </p>
+        </div>
+
+        <div class="box top-green">
+          <div class="author-tag">Abdulla Avloniy • “Turkiy guliston yoxud axloq”</div>
+          <h3>Tarbiya, rahm-shafqat va adolat</h3>
+          <div class="quote-box">
+            “Tarbiya bizlar uchun yo hayot — yo mamot, yo najot — yo halokat, yo saodat — yo falokat masalasidir.”
+          </div>
+          <p>
+            Avloniy o‘z asarida g‘azabni tiyish, zaiflarga rahm qilish, birovni kamsitmaslik va adolatli bo‘lishni komil insonning asosiy belgilari sifatida tushuntirgan.
+          </p>
+        </div>
+
+        <div class="box top-warn">
+          <div class="author-tag">Yusuf Xos Hojib • “Qutadg‘u bilig”</div>
+          <h3>Kuch va adolat muvozanati</h3>
+          <div class="quote-box">
+            “Kuch-qudrat zulm qilish uchun emas, balki adolat o‘rnatish va ojizlarni himoya qilish uchun beriladi.”
+          </div>
+          <p>
+            Asarda kuchli inson kuchsizga ozor bermasligi, aksincha uni himoya qilishi lozimligi uqtiriladi — bu maktabdagi bullingga qarshi eng muhim hayotiy saboqdir.
+          </p>
+        </div>
+
+        <div class="box top-blue">
+          <div class="author-tag">O‘tkir Hoshimov • “Dunyoning ishlari”</div>
+          <h3>Mehr-oqibat va insoniy bag‘rikenglik</h3>
+          <div class="quote-box">
+            “Insonni inson qilib turadigan narsa — uning qalbidagi mehr va boshqaning dardini his qila olish qobiliyatidir.”
+          </div>
+          <p>
+            Zamonaviy o‘zbek adabiyotida ham qo‘pollik, befarqlik va kamsitish qoralanib, o‘zaro hurmat, kechirimlilik va do‘stlik ulug‘lanadi.
+          </p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 18px;">
+        <h2 style="color: var(--accent); margin-bottom: 10px;">Adabiyot va tarbiyaning testdagi o‘rni</h2>
+        <p>
+          Ushbu saytdagi test savollariga nafaqat huquqiy va psixologik holatlar, balki <strong>adabiyot darslarida o‘rganiladigan axloqiy mezonlar</strong> (Navoiy, Avloniy, Yusuf Xos Hojib hikmatlari hamda badiiy asarlardagi ijobiy qahramonlar xulqi) ham kiritilgan. Bu o‘quvchilarning ham bilimini, ham ma’naviy dunyoqarashini boyitadi.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. BOLALAR VA USTOZLARGA FOYDASI -->
+    <section id="panel-impact" class="tab-panel">
+      <div class="hero">
+        <h1>Loyihaning bolalar va ustozlar uchun amaliy foydasi</h1>
+        <p>
+          “Biz zo‘ravonlikka qarshimiz” sayti dasturlash texnologiyalarini ijtimoiy tarbiya, adabiyot va xavfsiz muhit yaratish bilan uyg‘unlashtiradi.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="box top-green">
+          <h3>Bolalar uchun yaxshi tomonlari</h3>
+          <ul class="styled-list">
+            <li><strong>Huquqiy va axloqiy ongni oshiradi:</strong> qaysi harakat hazil emas, balki ruhiy, jismoniy yoki raqamli zo‘ravonlik ekanini aniq tushuntiradi.</li>
+            <li><strong>Vaqt bilan ishlash ko‘nikmasi:</strong> 10 daqiqalik taymer ostida 30 ta savolga diqqatni jamlab javob berishni o‘rgatadi.</li>
+            <li><strong>Adabiyot bilan bog‘liqlik:</strong> buyuk adiblarimizning hikmatlari orqali mehr-oqibat va hurmat qadriyatlarini mustahkamlaydi.</li>
+            <li><strong>Har bir o‘quvchiga alohida variant:</strong> 40 ta savoldan 30 tasi tasodifiy tanlangani uchun hamma mustaqil o‘ylab ishlaydi.</li>
+          </ul>
+        </div>
+
+        <div class="box top-blue">
+          <h3>Ustozlar uchun yaxshi tomonlari</h3>
+          <ul class="styled-list">
+            <li><strong>Butun maktab miqyosida qo‘llash qulay:</strong> savollar aralashtirilgani sababli bir sinf yoki butun maktab o‘quvchilari bir vaqtda ishlashi mumkin.</li>
+            <li><strong>Fanlararo integratsiya:</strong> informatika, tarbiya, huquq va adabiyot fanlarini bitta zamonaviy loyihada birlashtiradi.</li>
+            <li><strong>Ochiq muloqot muhiti:</strong> o‘quvchilar bilan zo‘ravonlik, do‘stlik va madaniyat haqida jonli suhbat boshlashga yordam beradi.</li>
+            <li><strong>O‘quvchi tashabbusining namunasi:</strong> IT ko‘nikmalarini jamiyat va maktab foydasiga yo‘naltirishning amaliy isboti hisoblanadi.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DASTURCHI KASBI TAQDIMOTI -->
+    <section id="panel-career" class="tab-panel">
+      <div class="hero">
+        <h1>Tanlangan kasb: Dasturchi (Software / Web Developer)</h1>
+        <p>
+          Muallif: <strong>Xamroyev Abror</strong> • Kasb tanlash topshirig‘i va viloyat bosqichiga tayyorlangan loyiha taqdimoti
+        </p>
+      </div>
+
+      <div class="card">
+        <h2 style="color:var(--primary); margin-bottom:10px;">Nima uchun aynan Dasturchi kasbini tanladim?</h2>
+        <p>
+          Menga kompyuter dasturlash, kod yozish va g‘oyalarni ishlaydigan veb-ilovalarga aylantirish juda yoqadi.
+          Dasturchi kasbi menga nafaqat texnik bilim olish, balki jamiyatdagi dolzarb muammolarga yechim taklif qilish imkonini beradi.
+          <strong>“Biz zo‘ravonlikka qarshimiz”</strong> loyihasi — dasturlash ko‘nikmalarini maktab o‘quvchilari xavfsizligi va tarbiyasiga xizmat qildirishga qaratilgan amaliy qadamimdir.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="box top-blue">
+          <h3>Asosiy vazifalar</h3>
+          <ul class="styled-list">
+            <li>Veb-saytlar, ilovalar va dasturiy modullar yaratish;</li>
+            <li>Foydalanuvchi interfeysini qulay va tushunarli loyihalash;</li>
+            <li>Taymer, tasodifiy tanlov algoritmlari va mantiqiy shartlarni dasturlash;</li>
+            <li>Dasturlarni muntazam yangilash va xavfsizligini ta’minlash.</li>
+          </ul>
+        </div>
+
+        <div class="box top-green">
+          <h3>Zarur bilim va ko‘nikmalar</h3>
+          <ul class="styled-list">
+            <li><strong>Matematika va mantiq:</strong> algoritm va shartlarni aniq tuzish;</li>
+            <li><strong>Dasturlash tillari:</strong> HTML, CSS, JavaScript, Python va boshqalar;</li>
+            <li><strong>Ingliz tili:</strong> texnik manbalar va zamonaviy hujjatlar bilan ishlash;</li>
+            <li><strong>Adabiyot va nutq madaniyati:</strong> foydalanuvchiga tushunarli va tarbiyaviy matn tuzish.</li>
+          </ul>
+        </div>
+
+        <div class="box top-warn">
+          <h3>Jamiyatdagi o‘rni</h3>
+          <ul class="styled-list">
+            <li>Ta’lim, tibbiyot, axborot xavfsizligi va xizmatlarni rivojlantiradi;</li>
+            <li>Ijtimoiy loyihalar orqali aholi va yoshlar xabardorligini oshiradi;</li>
+            <li>Zamonaviy raqamli iqtisodiyot va innovatsiyalarning asosiy kuchi hisoblanadi.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. YORDAM YO'RIQNOMASI -->
+    <section id="panel-help" class="tab-panel">
+      <div class="hero">
+        <h1>Zo‘ravonlikka qarshi harakat algoritmi</h1>
+        <p>
+          Agar siz yoki yaqiningiz zo‘ravonlik, bosim yoki kamsitishga duch kelsa, quyidagi ketma-ketlikka amal qiling.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="box top-blue">
+          <h3>1-qadam: Xavfsizlik va dalil</h3>
+          <p>Xavfli vaziyatdan uzoqlashing. Agar holat internet yoki ijtimoiy tarmoqda bo‘lsa, yozishmalar va sahifalarni skrinshot qilib saqlab qo‘ying.</p>
+        </div>
+        <div class="box top-green">
+          <h3>2-qadam: Kattalarga murojaat</h3>
+          <p>Voqeani yashirmang. Ota-onangiz, sinf rahbaringiz, maktab psixologi yoki ishonchli kattalarga bo‘lgan holatni aniq aytib bering.</p>
+        </div>
+        <div class="box top-warn">
+          <h3>3-qadam: O‘zaro qo‘llab-quvvatlash</h3>
+          <p>Yolg‘iz qolgan yoki kamsitilgan sinfdoshingizga dalda bering. “Biz zo‘ravonlikka qarshimiz” tamoyili har birimizning kundalik tanlovimizdir.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Xamroyev Abror • “Biz zo‘ravonlikka qarshimiz” dasturiy ta’lim loyihasi
+  </footer>
+
+  <script>
+    const questionBank = [
+      {
+        category: "Maktabdagi munosabatlar",
+        q: "Sinfdoshingizni boshqalar ustidan kulib, laqab qo‘yib muntazam xafa qilishmoqda. Siz qanday yo‘l tutasiz?",
+        options: [
+          { text: "Sinfdoshimni qo‘llab-quvvatlayman va vaziyat haqida ustozga xabar beraman", level: "good", tip: "To‘g‘ri! Boshqalarning ustidan kulish — ruhiy zo‘ravonlik (bulling). Jabrlanuvchini qo‘llab-quvvatlash va ustozga aytish muammoni to‘xtatadi." },
+          { text: "Indamay chetda turaman, menga aloqasi yo‘q", level: "mid", tip: "Befarqlik zo‘ravonlikning davom etishiga sabab bo‘ladi. Kattalarga xabar berish xavfsizroq muhit yaratadi." },
+          { text: "Men ham qo‘shilib kulaman yoki laqab qo‘yaman", level: "bad", tip: "Biz zo‘ravonlikka qarshimiz — birovni kamsitish hech qachon hazil emas va insonga zarar yetkazadi." }
+        ]
+      },
+      {
+        category: "Kiberbulling (Internet xavfsizligi)",
+        q: "Telegram yoki boshqa tarmoqda notanish yoki tanish shaxs sizni haqoratlab, tahdidli xabarlar yuborsa, nima qilasiz?",
+        options: [
+          { text: "Xabarlarni skrinshot qilib saqlayman, bloklayman va ota-onam yoki ustozimga ko‘rsataman", level: "good", tip: "A’lo! Dalillarni saqlash, bloklash va kattalarga murojaat qilish kiberbullingga qarshi eng to‘g‘ri harakatdir." },
+          { text: "Qo‘rqib, hech kimga aytmay yashiraman", level: "mid", tip: "Muammoni yashirmang — ota-onangiz va ustozlaringiz sizni himoya qilish uchun doim yordam beradi." },
+          { text: "Men ham haqorat bilan javob qaytaraman", level: "bad", tip: "Javob haqorati vaziyatni yanada keskinlashtiradi. Eng to‘g‘ri yo‘l — kattalarga xabar berish." }
+        ]
+      },
+      {
+        category: "Jismoniy va moddiy xavfsizlik",
+        q: "Kuchliroq o‘quvchi kichikroq bolani qo‘rqitib, pulini yoki telefonini tortib olayotganini ko‘rdingiz. Bu qanday holat?",
+        options: [
+          { text: "Bu zo‘ravonlik va huquqbuzarlik — darhol ustoz yoki maktab rahbariyatiga xabar berish kerak", level: "good", tip: "To‘ppa-to‘g‘ri! Kuch ishlatib narsa olish jismoniy va moddiy zo‘ravonlikdir, uni to‘xtatish uchun kattalar aralashuvi shart." },
+          { text: "Ularning o‘z ishi, aralashmayman", level: "mid", tip: "Kuchlar teng bo‘lmagan vaziyatda jabrlanuvchiga yordam berish yoki kattalarga aytish juda muhim." },
+          { text: "Bu shunchaki o‘yin yoki hazil", level: "bad", tip: "Zo‘ravonlik va majburlash hech qachon hazil deb hisoblanmaydi." }
+        ]
+      },
+      {
+        category: "Nizolarni tinch hal qilish",
+        q: "Do‘stingiz bilan kelishmay qoldingiz va ichingizda g‘azab paydo bo‘ldi. Qanday yo‘l tutgan ma’qul?",
+        options: [
+          { text: "Biroz tinchlanib, xotirjam gaplashib olaman", level: "good", tip: "Zo‘r! His-tuyg‘uni boshqarish va suhbat orqali kelishish — sog‘lom munosabat va yetuklik belgisidir." },
+          { text: "Boshqalarga u haqda yomon gap tarqataman", level: "mid", tip: "G‘iybat va obro‘sizlantirish ham ruhiy zarar yetkazadi. Muammoni ochiq va madaniyatli hal qilgan yaxshi." },
+          { text: "Kuch ishlatib, mushtlashib hal qilaman", level: "bad", tip: "Biz zo‘ravonlikka qarshimiz — kuch ishlatish muammoni hal qilmaydi, aksincha og‘ir oqibatlarga olib keladi." }
+        ]
+      },
+      {
+        category: "Yordam so‘rash huquqi",
+        q: "Sizga nisbatan bosim yoki zo‘ravonlik bo‘lsa, kattalardan yordam so‘rash to‘g‘rimi?",
+        options: [
+          { text: "Ha, yordam so‘rash — o‘zini himoya qilishning to‘g‘ri va oqilona yo‘li", level: "good", tip: "Mutlaqo to‘g‘ri! Har bir bola xavfsiz yashashga haqli va yordam so‘rash qo‘rqoqlik emas." },
+          { text: "Faqat juda qiyin bo‘lsa o‘ylab ko‘raman", level: "mid", tip: "Zo‘ravonlik belgilari paydo bo‘lishi bilanoq ishonchli kattalarga murojaat qilish eng xavfsiz qarordir." },
+          { text: "Yo‘q, “chaqimchi” deyishlaridan qo‘rqaman", level: "bad", tip: "O‘zini himoya qilish “chaqimchilik” emas. Zo‘ravonlikka jim qarab turish esa muammoni kattalashtiradi." }
+        ]
+      },
+      {
+        category: "Bag‘rikenglik va hurmat",
+        q: "Sinfingizga yangi o‘quvchi keldi, uning kiyinishi yoki nutqi boshqalardan farq qiladi. Qanday munosabat bildirasiz?",
+        options: [
+          { text: "Hurmat bilan qarayman, tanishib, jamoaga qo‘shilishiga yordam beraman", level: "good", tip: "Barakalla! Hurmat va bag‘rikenglik sinfda do‘stona hamda zo‘ravonlikdan xoli muhit yaratadi." },
+          { text: "Yaqinlashmayman, o‘zi moslashib olar", level: "mid", tip: "Bir oz e’tibor va samimiyat yangi o‘quvchining o‘zini xavfsiz va erkin his qilishiga yordam beradi." },
+          { text: "Uni chetlatib, ustidan kulamiz", level: "bad", tip: "Ataylab chetlatish va masxara qilish bullingning keng tarqalgan shaklidir." }
+        ]
+      },
+      {
+        category: "Raqamli madaniyat",
+        q: "Sinfdoshingizning ruxsatisiz noqulay yoki kulgili rasmini olib, guruhga tashlamoqchi bo‘lishsa, nima qilasiz?",
+        options: [
+          { text: "Bunday qilmaslikni aytaman va rasmni tarqatmaslikka chaqiraman", level: "good", tip: "Ajoyib! Birovning ruxsatisiz suratini olish va tarqatish shaxsiy daxlsizlikni buzadi hamda zo‘ravonlikka olib keladi." },
+          { text: "Men tarqatmayman, lekin aralashmayman", level: "mid", tip: "Ijobiy fikr bildirib, zararni to‘xtatishga harakat qilish — haqiqiy mas’uliyat." },
+          { text: "Men ham boshqalarga yuboraman", level: "bad", tip: "Ruxsatsiz rasm tarqatish jabrlanuvchiga katta ruhiy zarar yetkazadi." }
+        ]
+      },
+      {
+        category: "Ijtimoiy mas’uliyat",
+        q: "“Biz zo‘ravonlikka qarshimiz” shiori kundalik hayotda nimani anglatadi?",
+        options: [
+          { text: "Hurmatni, tinchlikni, zaiflarni himoya qilishni va zo‘ravonlikka befarq bo‘lmaslikni", level: "good", tip: "To‘g‘ri! Bu shior har birimizdan boshqalarga hurmat va g‘amxo‘rlik bilan munosabatda bo‘lishni talab qiladi." },
+          { text: "Faqat o‘zimga zarar tegmasa bo‘ldi degan ma’noni", level: "mid", tip: "Xavfsiz jamiyat barchaning bir-birini hurmat qilishi va qo‘llab-quvvatlashi orqali quriladi." },
+          { text: "Hech qanday amaliy ma’nosi yo‘q", level: "bad", tip: "Zo‘ravonlikka qarshi turish har bir insonning tinch va baxtli rivojlanishi uchun muhim." }
+        ]
+      },
+      {
+        category: "Ruhiy bosim",
+        q: "Kimdir doimiy ravishda sizni kamsitib, “sendan hech narsa chiqmaydi” deb ishonchingizni sindirishga harakat qilsa, bu nima?",
+        options: [
+          { text: "Ruhiy zo‘ravonlik — bu holat haqida ota-ona yoki psixolog bilan gaplashish kerak", level: "good", tip: "To‘g‘ri! Ruhiy bosim ham jismoniy zo‘ravonlik kabi zararli, undan himoyalanish uchun kattalar yordami muhim." },
+          { text: "Balki rostdir deb o‘ylab, tushkunlikka tushaman", level: "mid", tip: "Birovning haqorati sizning qadringizni belgilamaydi. Albatta yaqinlaringiz bilan suhbatlashing." },
+          { text: "Bunga chidash kerak", level: "bad", tip: "Hech kim sizni kamsitishga haqli emas — o‘z his-tuyg‘ularingizni himoya qiling." }
+        ]
+      },
+      {
+        category: "Jamoaviy muhit",
+        q: "Sinfda biror o‘quvchini hech kim guruh ishiga qo‘shmayotganini sezsangiz, qanday yo‘l tutasiz?",
+        options: [
+          { text: "Uni o‘z guruhimizga taklif qilaman va birgalikda ishlashga chorlayman", level: "good", tip: "Zo‘r! Jamoaga qo‘shish va qo‘llab-quvvatlash yakkalash va bullingning oldini oladi." },
+          { text: "O‘qituvchi taqsimlasin deb kutaman", level: "mid", tip: "O‘zingiz tashabbus ko‘rsatib, do‘stona qadam tashlasangiz, muhit yanada yaxshilanadi." },
+          { text: "Bizga keragi yo‘q deyman", level: "bad", tip: "Jamoaviy ishlarda hech kimni ataylab chetlatmaslik kerak." }
+        ]
+      },
+      {
+        category: "O‘zini himoya qilish",
+        q: "Agar sizni kimdir majburlab, xohlamagan ishingizni qildirishga urinsa, qanday javob berasiz?",
+        options: [
+          { text: "Aniq va qat’iy “Yo‘q” deyman, uzoqlashaman va kattalarga aytaman", level: "good", tip: "A’lo! O‘z chegaralarini himoya qilish va kattalarga xabar berish xavfsizlikni ta’minlaydi." },
+          { text: "Qo‘rqqanimdan majburan bajaraman", level: "mid", tip: "Agar majburlash bo‘lsa, darhol ustoz yoki ota-onangizga ayting — ular sizni qo‘llab-quvvatlaydi." },
+          { text: "Men ham uni majburlayman", level: "bad", tip: "Majburlashga majburlash bilan javob berish o‘rniga xavfsiz va qonuniy yo‘lni tanlang." }
+        ]
+      },
+      {
+        category: "Ijtimoiy tarmoq etiketi",
+        q: "Guruhda biror o‘quvchi haqida yolg‘on yoki kamsituvchi post yozilsa, eng to‘g‘ri harakat qaysi?",
+        options: [
+          { text: "Bunday postni tarqatmayman, qo‘llab-quvvatlamayman va kattalarga xabar beraman", level: "good", tip: "To‘g‘ri! Yolg‘on va kamsituvchi ma’lumotni tarqatmaslik raqamli madaniyat va adolat belgisidir." },
+          { text: "Shunchaki o‘qib o‘taman", level: "mid", tip: "Agar zararli holat bo‘lsa, kattalarga ma’lum qilish jabrlanuvchiga yordam beradi." },
+          { text: "Kulgi belgisi (reaksiya) bosaman", level: "bad", tip: "Kamsituvchi postga kulgi reaksiyasi bosish zo‘ravonlikni rag‘batlantirish hisoblanadi." }
+        ]
+      },
+      {
+        category: "Do‘stlik qadriyatlari",
+        q: "Haqiqiy do‘stlik qanday bo‘lishi kerak?",
+        options: [
+          { text: "O‘zaro hurmat, ishonch, yordam va bir-birini qadrlashga asoslangan", level: "good", tip: "To‘ppa-to‘g‘ri! Haqiqiy do‘stlik hech qachon qo‘rquv, kamsitish yoki zo‘ravonlikka tayanmaydi." },
+          { text: "Faqat o‘yin paytida birga bo‘lish", level: "mid", tip: "Do‘stlik qiyin vaziyatda ham bir-birini tushunish va qo‘llab-quvvatlashni o‘z ichiga oladi." },
+          { text: "Kuchliroq bo‘lib, boshqalarga buyruq berish", level: "bad", tip: "Buyruq berish va bosim o‘tkazish do‘stlik emas, balki zo‘ravonlik belgisidir." }
+        ]
+      },
+      {
+        category: "Kelajak va xavfsiz jamiyat",
+        q: "Maktabimizda zo‘ravonlik bo‘lmasligi uchun har bir o‘quvchi nima qila oladi?",
+        options: [
+          { text: "Xushmuomala bo‘lish, boshqalarni hurmat qilish va muammolarga befarq bo‘lmaslik", level: "good", tip: "Ajoyib! Xavfsiz va ahil maktab har bir o‘quvchining ijobiy odatlari va o‘zaro hurmatidan boshlanadi." },
+          { text: "Faqat darslarga kirib chiqish", level: "mid", tip: "Darsdan tashqari muloqotda ham hurmat va hamjihatlik muhim ahamiyatga ega." },
+          { text: "Boshqalarning fikri bilan hisoblashmaslik", level: "bad", tip: "Boshqalarning his-tuyg‘ulari va huquqlarini hurmat qilish sog‘lom jamiyatning asosidir." }
+        ]
+      },
+      {
+        category: "Adabiyot va hikmat (Alisher Navoiy)",
+        q: "Alisher Navoiyning “Kimki bir ko‘ngli buzuqning xotirin shod aylagay...” bayti bizga qanday xulosa beradi?",
+        options: [
+          { text: "Xafa bo‘lgan yoki kamsitilgan insonning ko‘nglini ko‘tarish va unga yordam berish eng oliy fazilatdir", level: "good", tip: "A’lo! Navoiy hikmatlarida inson qalbiga ozor bermaslik va mazlumga madad bo‘lish eng ulug‘ qadriyat sifatida ulug‘lanadi." },
+          { text: "Faqat o‘z yaqinlaring bilan gaplashish kerak", level: "mid", tip: "Buyuk shoir barcha insonlarga mehr-oqibat va g‘amxo‘rlik ko‘rsatishni targ‘ib qilgan." },
+          { text: "Boshqalarning ko‘ngli bilan hisoblashish shart emas", level: "bad", tip: "Birovning dilini og‘ritish va kamsitish ma’naviyatimizga ham, insoniylikka ham ziddir." }
+        ]
+      },
+      {
+        category: "Adabiyot va axloq (Abdulla Avloniy)",
+        q: "Abdulla Avloniy “Turkiy guliston yoxud axloq” asarida g‘azab va qo‘pollik haqida qanday fikr bildirgan?",
+        options: [
+          { text: "G‘azabni tiyish, sabrli va rahm-shafqatli bo‘lish komil insonning belgisidir", level: "good", tip: "To‘g‘ri! Avloniy g‘azab va zo‘ravonlikni insonni tubanlashtiruvchi illat, tarbiya va sabrni esa najot deb bilgan." },
+          { text: "Kuchli odam xohlaganicha baqirishi mumkin", level: "mid", tip: "Haqiqiy kuch — boshqalarga ozor berishda emas, balki o‘z g‘azabini boshqara olishdadir." },
+          { text: "Qo‘pollik har doim muammoni hal qiladi", level: "bad", tip: "Qo‘pollik va g‘azab muammoni hal qilmaydi, balki nizoni chuqurlashtiradi." }
+        ]
+      },
+      {
+        category: "Adabiyot va adolat (Yusuf Xos Hojib)",
+        q: "“Qutadg‘u bilig” asaridagi hikmatga ko‘ra, kuch-qudratga ega inson o‘zidan kuchsizlarga qanday munosabatda bo‘lishi kerak?",
+        options: [
+          { text: "Zulm qilmasligi, aksincha ojizlarni himoya qilishi va adolatli bo‘lishi kerak", level: "good", tip: "To‘ppa-to‘g‘ri! Kuch — birovni qo‘rqitish uchun emas, balki himoya qilish va adolat uchun xizmat qilishi lozim." },
+          { text: "Kuchsizlardan o‘z manfaati uchun foydalanishi kerak", level: "mid", tip: "Boshqalardan ustunlikni suiiste’mol qilish adolatsizlik va zo‘ravonlikdir." },
+          { text: "Ularni sinfdan yoki davradan chetlatishi kerak", level: "bad", tip: "Insonlarni kamsitish va chetlatish adolat tamoyillariga mutlaqo ziddir." }
+        ]
+      },
+      {
+        category: "Adabiyot va mehr (O‘tkir Hoshimov)",
+        q: "O‘tkir Hoshimov asarlarida tasvirlanganidek, insonni haqiqiy inson qilib turadigan asosiy tuyg‘u nima?",
+        options: [
+          { text: "Qalbdagi mehr-oqibat va boshqaning dardini his qila olish (hamdardlik)", level: "good", tip: "Barakalla! Hamdardlik bor joyda hech kim boshqasiga zo‘ravonlik qilmaydi va befarq qolmaydi." },
+          { text: "Faqat o‘z foydasini ko‘zlash", level: "mid", tip: "Xudbinlik odamlarni bir-biridan uzoqlashtiradi, mehr esa jamoani birlashtiradi." },
+          { text: "Boshqalardan qo‘rqitib hurmat talab qilish", level: "bad", tip: "Qo‘rquv orqali hurmat qozonib bo‘lmaydi — hurmat faqat yaxshilik bilan keladi." }
+        ]
+      },
+      {
+        category: "Maktab intizomi va hurmat",
+        q: "Tanaffus paytida bir guruh o‘quvchilar bitta bolani o‘rab olib, sumkasini yerga tashlab kulishmoqda. Siz qanday yo‘l tutasiz?",
+        options: [
+          { text: "Darhol yoniga borib sumkasini olishga yordam beraman va navbatchi ustozga xabar beraman", level: "good", tip: "Zo‘r! Bunday vaziyatda jabrlanuvchining yonida turish zo‘ravonlarning ishtiyoqini so‘ndiradi va adolatni tiklaydi." },
+          { text: "Telefonimga video olib, keyin o‘chirib tashlayman", level: "mid", tip: "Video olish o‘rniga darhol yordam berish va ustozni chaqirish ko‘proq foyda keltiradi." },
+          { text: "Tomosha qilib turaman", level: "bad", tip: "Tomoshabin bo‘lib turish zo‘ravonlikka bilvosita rozilik berish bilan barobar." }
+        ]
+      },
+      {
+        category: "Kiberxavfsizlik va parollar",
+        q: "Sinfdoshingiz sizning telefoningiz yoki akkauntingiz parolini bilib olib, nomingizdan boshqalarga yomon xabar yozsa, bu nima?",
+        options: [
+          { text: "Raqamli zo‘ravonlik va shaxsiy daxlsizlikni buzish — darhol parolni o‘zgartirib, ota-ona va ustozga aytish kerak", level: "good", tip: "To‘g‘ri! Birovning nomidan xabar yozish va akkauntiga kirish jiddiy qoidabuzarlikdir." },
+          { text: "Hech narsa qilmayman, o‘zi to‘xtab qolar", level: "mid", tip: "Agar chora ko‘rilmasa, sizning nomingizdan boshqalarga ham zarar yetkazilishi mumkin." },
+          { text: "Men ham uning akkauntini buzishga harakat qilaman", level: "bad", tip: "Qonunbuzarlikka qonunbuzarlik bilan javob berish muammoni yanada og‘irlashtiradi." }
+        ]
+      },
+      {
+        category: "Sinfdagi muloqot madaniyati",
+        q: "Sinfdoshingiz darsda javob berayotganda adashib ketdi. Qanday munosabat bildirish to‘g‘ri?",
+        options: [
+          { text: "Sabr bilan tinglash va qo‘llab-quvvatlash — hamma ham xato qilishi mumkin", level: "good", tip: "A’lo! Qo‘llab-quvvatlovchi muhitda o‘quvchilar o‘z fikrini erkin va qo‘rqmasdan ayta oladi." },
+          { text: "Orqadan pichirlab ustidan kulish", level: "bad", tip: "Javob berayotgan o‘quvchining ustidan kulish uning o‘ziga bo‘lgan ishonchini sindiradi." },
+          { text: "Keyin tanaffusda uni mazax qilish", level: "bad", tip: "Xato uchun mazax qilish — ruhiy zo‘ravonlik ko‘rinishidir." }
+        ]
+      },
+      {
+        category: "Ruhiy salomatlik va qo‘llab-quvvatlash",
+        q: "Do‘stingiz bir necha kundan beri xafa, hech kim bilan gaplashmayapti va maktabga kelishni xohlamayapti. Nima qilish kerak?",
+        options: [
+          { text: "Samimiy gaplashib, hol-ahvol so‘rash va kerak bo‘lsa maktab psixologi yoki ustozga birga murojaat qilish", level: "good", tip: "To‘g‘ri! E’tibor va g‘amxo‘rlik yashirin bulling yoki bosim ostida qolgan bolani qutqarib qolishi mumkin." },
+          { text: "O‘zi o‘tib ketadi deb e’tibor bermaslik", level: "mid", tip: "Uzoq davom etadigan tushkunlik ortida jiddiy muammo bo‘lishi mumkin, do‘stona suhbat juda muhim." },
+          { text: "“Injiqlik qilma” deb urishib berish", level: "bad", tip: "Qiyin ahvoldagi odamni ayblash emas, tushunish va qo‘llab-quvvatlash kerak." }
+        ]
+      },
+      {
+        category: "Ijtimoiy tarmoqlardagi guruhlar",
+        q: "Sinf guruhida bitta o‘quvchini ataylab guruhdan chiqarib tashlab, orqasidan muhokama qilishmoqda. Bu to‘g‘rimi?",
+        options: [
+          { text: "Yo‘q, bu kiberbulling va yakkalash — uni guruhga qaytarish va adolatli bo‘lish kerak", level: "good", tip: "Mutlaqo to‘g‘ri! Onlayn guruhlarda ham ataylab chetlatish va g‘iybat qilish ruhiy zo‘ravonlikdir." },
+          { text: "Admin nima desa shu bo‘ladi", level: "mid", tip: "Har bir ishtirokchi adolatli va do‘stona muhit uchun o‘z fikrini bildirishi mumkin." },
+          { text: "Ha, bu juda kulgili", level: "bad", tip: "Birovni jamoa orasidan siqib chiqarish hech qachon kulgili emas." }
+        ]
+      },
+      {
+        category: "Oilaviy va maktab hamkorligi",
+        q: "Maktabda zo‘ravonlikning oldini olishda kimlar birgalikda harakat qilishi kerak?",
+        options: [
+          { text: "O‘quvchilar, ota-onalar, ustozlar va maktab psixologi birgalikda", level: "good", tip: "To‘ppa-to‘g‘ri! Uchlik hamkorligi (oila — maktab — o‘quvchi) xavfsiz muhitning eng ishonchli kafolatidir." },
+          { text: "Faqat maktab qorovuli", level: "mid", tip: "Xavfsizlik faqat jismoniy nazorat emas, balki tarbiya va o‘zaro hurmatga ham bog‘liq." },
+          { text: "Hech kim, hamma o‘zi uchun javobgar", level: "bad", tip: "Jamiyat va maktab — umumiy uyimiz, undagi tinchlik barchamizning mas’uliyatimizdir." }
+        ]
+      },
+      {
+        category: "O‘z hissiyotlarini boshqarish",
+        q: "Juda jahlingiz chiqqanda, birovga yomon so‘z aytmaslik yoki qo‘l ko‘tarmaslik uchun eng yaxshi usul nima?",
+        options: [
+          { text: "Chuqur nafas olish, 10 gacha sanash va biroz chetga chiqib tinchlanish", level: "good", tip: "Ajoyib! O‘zini tuta bilish — eng kuchli iroda va madaniyat belgisidir." },
+          { text: "Yaqin turgan narsani otib yuborish", level: "mid", tip: "G‘azabni buyumlarga sochish o‘rniga xotirjam nafas olish va vaziyatdan uzoqlashish xavfsizroq." },
+          { text: "Jahlni boshqalardan olish", level: "bad", tip: "Boshqalarga zarar yetkazish muammoni hal qilmaydi, aksincha yangi muammolar keltirib chiqaradi." }
+        ]
+      },
+      {
+        category: "Sport va o‘yin odobi",
+        q: "Jismoniy tarbiya yoki futbol o‘yinida bir jamoa yutqazib qo‘ydi. G‘olib jamoa qanday yo‘l tutishi kerak?",
+        options: [
+          { text: "Raqib jamoaning qo‘lini siqib, yaxshi o‘yin uchun minnatdorchilik bildirish", level: "good", tip: "Barakalla! Sportda ham, hayotda ham raqibni hurmat qilish haqiqiy olijanoblikdir." },
+          { text: "Yutqazganlarni masxara qilib kulish", level: "bad", tip: "Masxara qilish do‘stlikni buzadi va nizolarga sabab bo‘ladi." },
+          { text: "Ularni kuchsiz deb haqoratlash", level: "bad", tip: "Haqorat va kamsitish hech qanday vaziyatda oqlanmaydi." }
+        ]
+      },
+      {
+        category: "Shaxsiy chegaralar",
+        q: "Har bir o‘quvchining shaxsiy buyumlari (sumkasi, telefoni, daftari)ga ruxsatsiz tegish mumkinmi?",
+        options: [
+          { text: "Yo‘q, har bir insonning shaxsiy mulki va chegarasi hurmat qilinishi shart", level: "good", tip: "To‘g‘ri! Ruxsatsiz buyum olish yoki titkilash shaxsiy daxlsizlikni buzishdir." },
+          { text: "Hazil uchun yashirib qo‘ysa bo‘ladi", level: "mid", tip: "Birovning narsasini yashirib asabiylashtirish ham ruhiy bosim va bullingga kiradi." },
+          { text: "Ha, sinfdoshlar o‘rtasida farqi yo‘q", level: "bad", tip: "Do‘stlik ruxsat va o‘zaro hurmat asosida quriladi." }
+        ]
+      },
+      {
+        category: "Guvohning mas’uliyati",
+        q: "Zo‘ravonlikka guvoh bo‘lgan o‘quvchining jim turishi qanday oqibatga olib keladi?",
+        options: [
+          { text: "Zo‘ravon o‘zini haq deb o‘ylaydi va boshqalarni ham xafa qilishda davom etadi", level: "good", tip: "To‘ppa-to‘g‘ri! Befarqlik zo‘ravonlikni kuchaytiradi, o‘z vaqtida xabar berish esa uni to‘xtatadi." },
+          { text: "Muammo o‘z-o‘zidan hal bo‘lib ketadi", level: "mid", tip: "Afsuski, aralashuv bo‘lmasa, bulling odatda takrorlanaveradi." },
+          { text: "Hech qanday ta’siri bo‘lmaydi", level: "bad", tip: "Har bir guvohning to‘g‘ri pozitsiyasi sinfdagi xavfsizlikni belgilaydi." }
+        ]
+      },
+      {
+        category: "Ta’lim va bilim kuchi",
+        q: "Nima uchun kitob o‘qish va adabiyotni bilish jamiyatda zo‘ravonlik kamayishiga yordam beradi?",
+        options: [
+          { text: "Kitob insonda mehr-shafqat, tafakkur, boshqani tushunish va madaniyatni tarbiyalaydi", level: "good", tip: "A’lo! Ma’rifatli va kitobxon jamiyatda muammolar kuch bilan emas, aql va hurmat bilan hal etiladi." },
+          { text: "Faqat baho olish uchun kerak", level: "mid", tip: "Adabiyot — hayot darsligi, u insonga to‘g‘ri va noto‘g‘rini ajratishni o‘rgatadi." },
+          { text: "Hech qanday aloqasi yo‘q", level: "bad", tip: "Ma’naviyatsizlik va jaholat zo‘ravonlikning asosiy sabablaridan biridir." }
+        ]
+      },
+      {
+        category: "Yakuniy tamoyil",
+        q: "“Biz zo‘ravonlikka qarshimiz” harakatining eng asosiy maqsadi nima?",
+        options: [
+          { text: "Har bir bola o‘zini xavfsiz, hurmatli va baxtli his qiladigan sog‘lom muhit yaratish", level: "good", tip: "Tabriklaymiz! Siz ushbu loyihaning asl mohiyatini to‘liq anglab yetdingiz!" },
+          { text: "Faqat qoidalarni yodlab olish", level: "mid", tip: "Qoidalar yodlash uchun emas, kundalik hayotda amal qilish uchun kerak." },
+          { text: "Boshqalarni tanqid qilish", level: "bad", tip: "Maqsad — tanqid emas, balki mehr, hurmat va xavfsizlikni qaror toptirishdir." }
+        ]
+      },
+      {
+        category: "Adabiyot va sabr (Abdulla Qodiriy)",
+        q: "Abdulla Qodiriy asarlarida adolatsizlik va zulmga qarshi qanday insoniy fazilat ulug‘lanadi?",
+        options: [
+          { text: "Halollik, mardlik, vijdon pokligi va mazlumlarga adolatli munosabat", level: "good", tip: "To‘g‘ri! Qodiriy qahramonlari vijdon va adolatni har qanday kuch va boylikdan ustun qo‘ygan." },
+          { text: "Jim turib zulmga rozi bo‘lish", level: "mid", tip: "Adib asarlarida haqiqat va inson qadri uchun kurashish g‘oyasi ustuvor." },
+          { text: "Kuch ishlatib o‘ch olish", level: "bad", tip: "Asosiy g‘oya — adolat, vijdon va insoniylikni saqlab qolishdir." }
+        ]
+      },
+      {
+        category: "Maktab psixologi roli",
+        q: "Maktab psixologiga murojaat qilish qachon foydali?",
+        options: [
+          { text: "O‘zingizni yolg‘iz, xavotirli his qilsangiz yoki sinfda kelishmovchilik yuzaga kelsa", level: "good", tip: "A’lo! Maktab psixologi sizni tinglaydi, sir saqlaydi va to‘g‘ri yechim topishga yordam beradi." },
+          { text: "Faqat jiddiy janjal chiqqandan keyin", level: "mid", tip: "Muammo kattalashmasidan oldin maslahat olish eng oqilona yo‘ldir." },
+          { text: "Hech qachon murojaat qilmaslik kerak", level: "bad", tip: "Mutaxassisdan maslahat olish — o‘ziga g‘amxo‘rlik qilish belgisidir." }
+        ]
+      },
+      {
+        category: "So‘z mas’uliyati",
+        q: "“Tig‘ yarasi bitar, til yarasi bitmas” maqoli zo‘ravonlikning qaysi turiga ishora qiladi?",
+        options: [
+          { text: "Ruhiy (og‘zaki) zo‘ravonlik — haqorat, masxara va kamsituvchi so‘zlarning og‘ir ta’siriga", level: "good", tip: "To‘ppa-to‘g‘ri! Yomon so‘z inson qalbida uzoq yillar bitmaydigan iz qoldirishi mumkin." },
+          { text: "Faqat jismoniy mashqlarga", level: "mid", tip: "Maqol so‘zning ruhiy kuchi va mas’uliyati haqida ogohlantiradi." },
+          { text: "Hech narsani anglatmaydi", level: "bad", tip: "Xalq maqollarida asrlar davomida to‘plangan hayotiy hikmat mujassam." }
+        ]
+      },
+      {
+        category: "Internetda shaxsiy ma’lumotlar",
+        q: "Notanish foydalanuvchi ijtimoiy tarmoqda sizdan uy manzilingiz, telefon raqamingiz yoki suratingizni so‘rasa, nima qilasiz?",
+        options: [
+          { text: "Hech qanday shaxsiy ma’lumot bermayman, yozishmani to‘xtataman va ota-onamga aytaman", level: "good", tip: "Zo‘r! Shaxsiy ma’lumotlarni sir saqlash internetdagi tahdid va shantajning oldini oladi." },
+          { text: "Do‘stlashish uchun manzilimni aytaman", level: "bad", tip: "Notanishlarga shaxsiy ma’lumot berish xavfsizligingizga jiddiy tahdid soladi." },
+          { text: "Faqat telefon raqamimni beraman", level: "mid", tip: "Shaxsiy raqamni ham notanishlarga bermaslik zarur." }
+        ]
+      },
+      {
+        category: "Jamoaviy qo‘llab-quvvatlash",
+        q: "Sinfingizda “Zo‘ravonliksiz hudud” tashabbusini yo‘lga qo‘yish uchun eng yaxshi birinchi qadam nima?",
+        options: [
+          { text: "Sinfdoshlar bilan o‘zaro hurmat qoidalariga kelishib olish va bir-birini qo‘llab-quvvatlash", level: "good", tip: "Ajoyib! Umumiy kelishuv va o‘zaro mas’uliyat sinfda sog‘lom muhit yaratadi." },
+          { text: "Faqat devorga plakat osib qo‘yish", level: "mid", tip: "Plakat yaxshi, lekin eng muhimi — har bir o‘quvchining amaldagi xatti-harakatidir." },
+          { text: "Hech narsa qilmaslik", level: "bad", tip: "Ijobiy o‘zgarish har birimizning tashabbusimizdan boshlanadi." }
+        ]
+      },
+      {
+        category: "Adabiyot va do‘stlik (G‘afur G‘ulom)",
+        q: "G‘afur G‘ulomning “Shum bola” asari va boshqa hikoyalarida bolalarga xos qanday ijobiy sifatlar qadrlanadi?",
+        options: [
+          { text: "Ziyraklik, samimiylik, og‘ir damda ham insoniylikni yo‘qotmaslik va mehr-oqibat", level: "good", tip: "To‘g‘ri! Samimiylik va mehr-oqibat har qanday qiyinchilikni yengishga yordam beradi." },
+          { text: "Boshqalarni aldash va xafa qilish", level: "bad", tip: "Adib asarlarida yolg‘on va zulm qoralanadi, halollik ulug‘lanadi." },
+          { text: "Faqat o‘zini o‘ylash", level: "mid", tip: "Insoniylik — boshqalarga ham yaxshilik tilashdir." }
+        ]
+      },
+      {
+        category: "Kiberbullingda shantaj",
+        q: "Agar internetda kimdir sizni qo‘rqitib, “aytganni qilmasang, rasmingni tarqataman” deb shantaj qilsa, nima qilish kerak?",
+        options: [
+          { text: "Qo‘rqmaslik, shantajchining talabini bajarmaslik, dalillarni saqlab darhol ota-ona yoki ustozga aytish", level: "good", tip: "Mutlaqo to‘g‘ri! Shantajga bo‘ysunish muammoni to‘xtatmaydi — kattalar aralashuvi orqali uni darhol to‘xtatish zarur." },
+          { text: "Qo‘rqqanimdan aytgan hamma narsasini bajaraman", level: "bad", tip: "Hech qachon shantajchiga bo‘ysunmang! Darhol ota-onangizga murojaat qiling." },
+          { text: "Telefonimni sindirib tashlayman", level: "mid", tip: "Telefonni sindirish dalillarni yo‘qotadi. Yaxshisi yozishmalarni saqlab, kattalarga ko‘rsating." }
+        ]
+      },
+      {
+        category: "Kichiklarga g‘amxo‘rlik",
+        q: "Yuqori sinf o‘quvchisi sifatida boshlang‘ich sinf o‘quvchilariga qanday namuna bo‘lishingiz kerak?",
+        options: [
+          { text: "Ularga mehribon bo‘lish, kerak bo‘lsa yordam berish va ularni hech kim xafa qilmasligini nazorat qilish", level: "good", tip: "A’lo! Katta sinf o‘quvchilarining g‘amxo‘rligi butun maktabda xavfsiz muhit yaratadi." },
+          { text: "Ularga buyruq berib, ishlatish", level: "bad", tip: "Kichiklardan foydalanish va buyruq berish — zo‘ravonlikning bir shaklidir." },
+          { text: "Ularni mensimaslik", level: "mid", tip: "Hurmat yosh tanlamaydi — kichiklarga hurmat ularga ham to‘g‘ri tarbiya beradi." }
+        ]
+      },
+      {
+        category: "Xato va kechirim",
+        q: "Bilmasdan sinfdoshingizning dilini og‘ritib qo‘ydingiz. Eng mard va to‘g‘ri ish nima?",
+        options: [
+          { text: "Samimiy kechirim so‘rash va xatoni tuzatishga harakat qilish", level: "good", tip: "Zo‘r! O‘z xatosini tan olib kechirim so‘rash — haqiqiy jasorat va madaniyat belgisidir." },
+          { text: "O‘zimni oqlab, uni aybdor qilish", level: "bad", tip: "Aybi bo‘la turib boshqani ayblash munosabatlarni yanada buzadi." },
+          { text: "Hech narsa bo‘lmagandek yuraverish", level: "mid", tip: "Samimiy uzr ko‘ngildagi xafagarchilikni tezda ketkazadi." }
+        ]
+      },
+      {
+        category: "Jamiyat va qonun",
+        q: "O‘zbekiston Respublikasi qonunlariga ko‘ra, bolalarni har qanday zo‘ravonlikdan himoya qilish qanday kafolatlangan?",
+        options: [
+          { text: "Har bir bola davlat, oila va maktab himoyasida bo‘lib, zo‘ravonlikka yo‘l qo‘ygan shaxslar javobgarlikka tortiladi", level: "good", tip: "To‘g‘ri! Bolalar huquqlari qonun bilan qat’iy himoyalangan." },
+          { text: "Faqat uyda himoyalanadi", level: "mid", tip: "Bola uyda ham, maktabda ham, internetda ham qonun himoyasidadir." },
+          { text: "Qonunda bunday norma yo‘q", level: "bad", tip: "Bolalarni zo‘ravonlikning barcha shakllaridan himoya qilish to‘g‘risida maxsus qonun va kafolatlar mavjud." }
+        ]
+      }
+    ];
+
+    const SESSION_LENGTH = 30;
+    const TOTAL_SECONDS = 10 * 60;
+    let activeQuestions = [];
+    let selectedAnswers = [];
+    let currentIndex = 0;
+    let remainingSeconds = TOTAL_SECONDS;
+    let timerInterval = null;
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      const el = document.getElementById('timer-display');
+      el.textContent = `⏱️ ${formatTime(remainingSeconds)}`;
+      if (remainingSeconds <= 60) {
+        el.classList.add('warning');
+      } else {
+        el.classList.remove('warning');
+      }
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      remainingSeconds = TOTAL_SECONDS;
+      updateTimerUI();
+
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+        updateTimerUI();
+
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          showSummary(true);
+        }
+      }, 1000);
+    }
+
+    function showPanel(panelId, btnElement) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(panelId).classList.add('active');
+      if (btnElement) {
+        btnElement.classList.add('active');
+        btnElement.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startSession() {
+      const count = Math.min(SESSION_LENGTH, questionBank.length);
+      activeQuestions = shuffleArray(questionBank).slice(0, count).map(item => ({
+        ...item,
+        options: shuffleArray(item.options)
+      }));
+      selectedAnswers = new Array(activeQuestions.length).fill(null);
+      currentIndex = 0;
+
+      document.getElementById('test-intro').style.display = 'none';
+      document.getElementById('summary-box').style.display = 'none';
+      document.getElementById('quiz-box').style.display = 'block';
+
+      startTimer();
+      renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+      const qObj = activeQuestions[currentIndex];
+      const savedIdx = selectedAnswers[currentIndex];
+
+      document.getElementById('q-counter').textContent = `${currentIndex + 1} / ${activeQuestions.length}-savol`;
+      document.getElementById('q-progress').style.width = `${((currentIndex + 1) / activeQuestions.length) * 100}%`;
+      document.getElementById('q-category').textContent = qObj.category;
+      document.getElementById('q-text').textContent = qObj.q;
+
+      const backBtn = document.getElementById('back-step-btn');
+      backBtn.disabled = currentIndex === 0;
+
+      const nextBtn = document.getElementById('next-step-btn');
+      nextBtn.textContent = currentIndex === activeQuestions.length - 1 ? "Natijani tahlil qilish" : "Keyingi savol →";
+      nextBtn.style.display = savedIdx !== null ? 'inline-flex' : 'none';
+
+      const optionsBox = document.getElementById('q-options');
+      optionsBox.innerHTML = '';
+
+      const explainBox = document.getElementById('q-explain');
+      explainBox.style.display = 'none';
+      explainBox.textContent = '';
+
+      qObj.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-card';
+        btn.textContent = opt.text;
+
+        if (savedIdx !== null) {
+          btn.disabled = true;
+          if (idx === savedIdx) {
+            if (opt.level === 'good') btn.classList.add('good');
+            else if (opt.level === 'mid') btn.classList.add('mid');
+            else btn.classList.add('bad');
+
+            explainBox.textContent = "💡 Tahlil va tavsiya: " + opt.tip;
+            explainBox.style.display = 'block';
+          }
+        } else {
+          btn.onclick = () => handleAnswer(idx, opt);
+        }
+
+        optionsBox.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(selectedIdx, opt) {
+      selectedAnswers[currentIndex] = selectedIdx;
+      renderCurrentQuestion();
+    }
+
+    function goBack() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderCurrentQuestion();
+      }
+    }
+
+    function goNext() {
+      if (currentIndex < activeQuestions.length - 1) {
+        currentIndex++;
+        renderCurrentQuestion();
+      } else {
+        showSummary(false);
+      }
+    }
+
+    function calculateScoreAndAnswered() {
+      let totalScore = 0;
+      let answeredCount = 0;
+
+      selectedAnswers.forEach((optIdx, qIdx) => {
+        if (optIdx !== null && activeQuestions[qIdx] && activeQuestions[qIdx].options[optIdx]) {
+          answeredCount++;
+          const lvl = activeQuestions[qIdx].options[optIdx].level;
+          if (lvl === 'good') totalScore += 2;
+          else if (lvl === 'mid') totalScore += 1;
+        }
+      });
+
+      return { totalScore, answeredCount };
+    }
+
+    function showSummary(isTimeUp = false) {
+      clearInterval(timerInterval);
+      document.getElementById('quiz-box').style.display = 'none';
+      document.getElementById('summary-box').style.display = 'block';
+
+      const { totalScore, answeredCount } = calculateScoreAndAnswered();
+      const maxScore = activeQuestions.length * 2;
+      const spent = Math.max(0, TOTAL_SECONDS - remainingSeconds);
+
+      const titleEl = document.getElementById('summary-title');
+      const timeEl = document.getElementById('time-spent-note');
+      const textEl = document.getElementById('summary-text');
+      const strengthEl = document.getElementById('strength-note');
+      const adviceEl = document.getElementById('advice-note');
+
+      timeEl.textContent = isTimeUp
+        ? `⏰ Ajratilgan vaqt (10:00) tugadi! Javob berilgan savollar: ${answeredCount} / ${activeQuestions.length}`
+        : `⏱️ Sarflangan vaqt: ${formatTime(spent)} • Javob berilgan savollar: ${answeredCount} / ${activeQuestions.length}`;
+
+      const percent = Math.round((totalScore / maxScore) * 100);
+
+      if (percent >= 75) {
+        titleEl.textContent = `Yuqori xabardorlik darajasi: ${totalScore} / ${maxScore} ball (${percent}%)`;
+        textEl.textContent = "Siz zo‘ravonlik, bulling va kiberbulling holatlarini to‘g‘ri farqlay olasiz hamda adabiy-axloqiy qadriyatlarga tayangan holda o‘zgalarni himoya qilishga tayyorsiz.";
+        strengthEl.textContent = "Hurmat, mas’uliyat, adabiy hikmatlarni anglash va nizolarni tinch hal qilish ko‘nikmalaringiz yuqori.";
+        adviceEl.textContent = "Sinfdoshlaringiz va kichik sinf o‘quvchilariga ham xavfsiz muloqot madaniyatini singdirishda ijobiy namuna bo‘ling.";
+      } else if (percent >= 45) {
+        titleEl.textContent = `Yaxshi natija: ${totalScore} / ${maxScore} ball (${percent}%)`;
+        textEl.textContent = "Siz ko‘pchilik vaziyatlarda to‘g‘ri yo‘nalishni bilesiz, biroq ayrim holatlarda faolroq pozitsiya tutish va yordam so‘rash muhim.";
+        strengthEl.textContent = "Asosiy tushunchalarni bilasiz va ko‘p holatlarda zararli harakatlardan tiyila olasiz.";
+        adviceEl.textContent = "Adabiyot bo‘limidagi hikmatlarni o‘qib chiqing va bosim sezganingizda darhol ota-ona yoki ustozga murojaat qiling.";
+      } else {
+        titleEl.textContent = `O‘rganish bosqichi: ${totalScore} / ${maxScore} ball (${percent}%)`;
+        textEl.textContent = "Ushbu test sizga zo‘ravonlikning turlari, xavfli vaziyatlar va o‘zingizni himoya qilish yo‘llarini yaxshiroq anglashga yordam beradi.";
+        strengthEl.textContent = "Testni ishlab ko‘rib, yangi hayotiy va adabiy xulosalarga ega bo‘ldingiz.";
+        adviceEl.textContent = "Testni qayta ishlab, har bir vaziyat izohini diqqat bilan o‘qing va ustozingiz bilan suhbatlashing.";
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
